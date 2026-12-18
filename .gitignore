@@ -238,3 +238,6 @@ reports/
 
 # Python cache
 __pycache__/
+
+# Local VS Code settings
+.vscode/
