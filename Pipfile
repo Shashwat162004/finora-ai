@@ -12,6 +12,8 @@ openpyxl = "*"
 python-dotenv = "*"
 sqlalchemy = "*"
 psycopg = {extras = ["binary"], version = "*"}
+scikit-learn = "*"
+joblib = "*"
 
 [dev-packages]
 pytest = "*"
