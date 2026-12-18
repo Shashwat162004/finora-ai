@@ -10,6 +10,8 @@ matplotlib = "*"
 seaborn = "*"
 openpyxl = "*"
 python-dotenv = "*"
+sqlalchemy = "*"
+psycopg = {extras = ["binary"], version = "*"}
 
 [dev-packages]
 pytest = "*"
