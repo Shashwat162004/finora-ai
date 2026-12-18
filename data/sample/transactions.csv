@@ -1,0 +1,11 @@
+transaction_id,customer_id,amount,category,payment_method,city,status
+TXN001,C001,2500,Shopping,UPI,Delhi,Success
+TXN002,C002,1200,Food,Card,Mumbai,Success
+TXN003,C003,45000,Electronics,Card,Gurgaon,Success
+TXN004,C004,800,Food,UPI,Chandigarh,Failed
+TXN005,C005,15000,Travel,Card,Bangalore,Success
+TXN006,C001,3500,Shopping,UPI,Delhi,Success
+TXN007,C006,,Food,Cash,Mumbai,Success
+TXN008,C007,-500,Travel,UPI,Pune,Success
+TXN009,C008,95000,Electronics,Card,Delhi,Success
+TXN009,C008,95000,Electronics,Card,Delhi,Success

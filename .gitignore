@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FINORA AI datasets
+data/raw/
+data/processed/
+
+# Generated reports
+reports/
+
+# Environment variables
+.env
+
+# ML models
+*.pkl
+*.joblib
+
+# Python cache
+__pycache__/
