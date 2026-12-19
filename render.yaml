@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: finora-studio
+    branch: finora-cloud
+    runtime: docker
+    plan: free
+    rootDir: finora_cloud
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
