@@ -164,28 +164,83 @@ class Options(BaseModel):
     question:str=Field(default='',max_length=400)
 
 
-def profile(head,rows):
-    fields=[]
+def date_evidence(counts):
+    """Count decisive rows separately. ISO dates never vote on slash order."""
+    day_only = month_only = ambiguous = same = invalid = 0
+    example = ''
+    for value, n in counts.items():
+        if not re.match(r'^\d{1,4}[-/]', value):
+            invalid += n
+            continue
+        a = day(value, 'day')
+        b = day(value, 'month')
+        if a and b:
+            if a == b:
+                same += n
+            else:
+                ambiguous += n
+                if not example:
+                    example = value
+        elif a:
+            day_only += n
+        elif b:
+            month_only += n
+        else:
+            invalid += n
+    if day_only and month_only:
+        order = 'mixed'
+    elif day_only:
+        order = 'day'
+    elif month_only:
+        order = 'month'
+    elif ambiguous:
+        order = 'ambiguous'
+    else:
+        order = 'neutral'
+    return dict(order=order, day=day_only, month=month_only, ambiguous=ambiguous,
+                same=same, invalid=invalid, example=example)
+
+
+def profile(head, rows):
+    fields = []
+    names = [re.sub(r'[^a-z0-9]+',' ',re.sub(r'([a-z])([A-Z])',r'\1 \2',h).lower()).strip()
+             for h in head]
     for i,k in enumerate(head):
-        vals=[r[i].strip() for r in rows]
-        filled=[x for x in vals if x]
-        sample=filled[:300]
-        kind='text'
-        if sample and sum(number(x)!=None for x in sample)>=.75*len(sample):
-            kind='number'
-        elif sample and sum(day(x)!=None or day(x,'month')!=None for x in sample)>=.75*len(sample):
-            kind='date'
-        counts=Counter(filled)
-        fields.append(dict(name=k,kind=kind,missing=len(rows)-len(filled),distinct=len(counts),
-                           choices=list(counts) if 0<len(counts)<=50 else []))
-    def pick(kind,pattern,default=-1):
-        candidates=[i for i,f in enumerate(fields) if f['kind']==kind and f['distinct']]
-        return next((i for i in candidates if re.search(pattern,head[i],re.I)),default)
-    nums=[i for i,f in enumerate(fields) if f['kind']=='number' and not re.search(r'id$|phone|code|zip|year',head[i],re.I)]
-    opt=Options(metric=pick('number','amount|revenue|sales|total|price|spend|cost|income|expense|balance',nums[0] if nums else -1),
-                group=pick('text','category|region|city|department|product|type|segment|channel',next((i for i,f in enumerate(fields) if f['kind']=='text' and f['choices']),-1)),
-                when=pick('date','.*'))
-    return dict(fields=fields,rows=len(rows),sample=rows[:8],options=opt.model_dump())
+        counts = Counter(r[i].strip() for r in rows if r[i].strip())
+        n = sum(counts.values())
+        dates = date_evidence(counts)
+        numeric = sum(v for x,v in counts.items() if number(x) is not None)
+        kind = 'text'
+        if n and (n-dates['invalid']) >= .75*n:
+            kind = 'date'
+        elif n and numeric >= .75*n and names[i] not in ('item type','category','building','region','department','channel','segment','country','city','product category'):
+            kind = 'number'
+        fields.append(dict(name=k,kind=kind,missing=len(rows)-n,distinct=len(counts),
+                           dates=dates,choices=list(counts) if 0<len(counts)<=50 else []))
+    def rank(i, patterns):
+        return next((j for j,p in enumerate(patterns) if re.search(p,names[i])),len(patterns))
+    def identifier(i):
+        return re.search(r'\b(id|code|sku|phone|zip|postal|year|pin|identifier|serial|number|account no)\b|^(order|customer|transaction|product)id$',names[i])
+    dates = [i for i,f in enumerate(fields) if f['kind']=='date' and not identifier(i)]
+    when = min(dates,key=lambda i: (rank(i,[r'^(order|transaction|payment|sale|invoice) date$',r'^date$',r'\bdate\b']),fields[i]['missing']),default=-1)
+    measures = [i for i,f in enumerate(fields) if f['kind']=='number' and not identifier(i)]
+    priorities = [r'^(total revenue|net revenue|net sales|total sales|sales amount|total amount|revenue)\b',
+                  r'\b(amount|energy|sales|spend|consumption|income|expense)\b',
+                  r'\b(profit|total|units sold|quantity)\b']
+    metric = min(measures,key=lambda i:rank(i,priorities),default=-1)
+    if metric>=0 and rank(metric,priorities)==len(priorities) and (len(measures)>1 or
+        re.search(r'\b(price|rate|percentage|percent|average|balance|ratio|latitude|longitude|age)\b',names[metric])):
+        metric = -1
+    groups = [i for i,f in enumerate(fields) if f['kind']=='text' and not identifier(i)
+              and 1<f['distinct']<=500 and not re.search(r'\b(date|email|address|name|timestamp)\b',names[i])]
+    group = min(groups,key=lambda i:(rank(i,[r'^(item type|category|building|department|product category)$',
+                 r'^(country|region|city|product|segment|channel|type)$']), fields[i]['distinct']),default=-1)
+    if group>=0 and fields[group]['distinct']==len(rows) and fields[group]['distinct']>25:
+        group=-1
+    order = fields[when]['dates']['order'] if when>=0 else 'neutral'
+    opt = Options(metric=metric,group=group,when=when,fmt='month' if order=='month' else 'day')
+    return dict(fields=fields,rows=len(rows),sample=rows[:8],options=opt.model_dump(),
+                suggestion=opt.model_dump())
 
 
 def connect():
@@ -220,8 +275,8 @@ def store(raw,name,owner):
         n,size=db.execute("SELECT count(*),coalesce(sum(length(payload)),0) FROM datasets WHERE owner=?",(owner,)).fetchone()
         require(n<15 and size+len(payload)<=80*1024**2,"Workspace full. Delete an old dataset first.",413)
         db.execute("INSERT INTO datasets(owner,id,name,n,payload,settings) VALUES(?,?,?,?,?,?)",
-                   (owner,uid,name,len(r),payload,json.dumps(info['options'])))
-    return dict(id=uid,name=name,**info)
+                   (owner,uid,name,len(r),payload,json.dumps(dict(info['options'], reviewed=False))))
+    return dict(id=uid,name=name,reviewed=False,**info)
 
 
 @router.post('/upload',status_code=201)
@@ -245,7 +300,8 @@ def files(user=Depends(auth.current)):
 def inspect_file(uid:str,user=Depends(auth.current)):
     name,h,r,opt=fetch(user['username'],uid)
     d=profile(h,r)
-    d.update(options=opt,name=name,id=uid)
+    reviewed=opt.pop('reviewed',True)
+    d.update(options=opt,name=name,id=uid,reviewed=reviewed)
     return d
 
 
@@ -730,3 +786,30 @@ def draft(data:Draft,x_finora_groq:str=Header(default=''),user=Depends(auth.curr
         return dict(text=complete_draft(x_finora_groq,data.content))
     except Exception:
         raise HTTPException(502,'Groq could not generate a draft. Check the key, service limits and connection. Local answers remain available.') from None
+
+
+@router.post('/stream/{uid}')
+async def stream(uid:str,request:Request,user=Depends(auth.current)):
+    # An empty body replays the saved file. Watch mode analyzes a temporary snapshot.
+    raw=bytearray()
+    async for chunk in request.stream():
+        require(len(raw)+len(chunk)<=LIMIT,"File exceeds 10 MiB.",413)
+        raw.extend(chunk)
+    try:
+        options=Options.model_validate_json(unquote(request.headers['x-view']))
+    except (KeyError,ValueError):
+        raise HTTPException(422,'Check the selected filters.') from None
+
+    def build():
+        name,h,rows,_=fetch(user['username'],uid)
+        if request.headers.get('x-watch')=='yes':
+            require(raw,'Waiting for a nonempty file.')
+            fields,rows=parse(bytes(raw),name.rsplit('.',1)[-1].lower())
+            require(fields==h,'Columns changed. Import this file separately.')
+        report,chosen,_=analyze(h,rows,options)
+        if options.when>=0:
+            chosen.sort(key=lambda item:item[2])
+        return dict(raw=len(rows),unit=report['unit'],excluded=report['quality']['excluded'],
+                    events=[[i,dt,r[options.group] if options.group>=0 else '',str(v)]
+                            for r,v,dt,i in chosen])
+    return await run_in_threadpool(build)

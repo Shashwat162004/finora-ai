@@ -62,6 +62,8 @@ def diagnostic(err):
 
 
 from dotenv import dotenv_values
+import os
+DESKTOP = os.environ.get('FINORA_NATIVE') == '1'
 import psycopg
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -139,12 +141,16 @@ def plan(question):
 
 def query(q, cfg):
     sql, params, group, scope = plan(q)
-    if not cfg.get("FINORA_DB_PASSWORD"):
-        raise ValueError("Configure FINORA_DB_PASSWORD in .env.")
-    with psycopg.connect(host="127.0.0.1", user="finora_loader", dbname="finora_ai",
-                         port=int(cfg.get("FINORA_DB_PORT", 5432)), password=cfg["FINORA_DB_PASSWORD"],
-                         connect_timeout=6, options="-c default_transaction_read_only=on -c statement_timeout=8000") as db:
-        rows = db.execute(sql, params).fetchall()
+    if DESKTOP:
+        from finora_local import select
+        rows = select(sql, params)
+    else:
+        if not cfg.get("FINORA_DB_PASSWORD"):
+            raise ValueError("Configure FINORA_DB_PASSWORD in .env.")
+        with psycopg.connect(host="127.0.0.1", user="finora_loader", dbname="finora_ai",
+                             port=int(cfg.get("FINORA_DB_PORT", 5432)), password=cfg["FINORA_DB_PASSWORD"],
+                             connect_timeout=6, options="-c default_transaction_read_only=on -c statement_timeout=8000") as db:
+            rows = db.execute(sql, params).fetchall()
     lines = [scope + " | Successful payment volume"]
     for name, attempts, successes, paise in rows:
         if attempts:
@@ -152,7 +158,7 @@ def query(q, cfg):
             lines.append(f"{name}: INR {Decimal(paise)/100:,.2f} | {successes:,} successes{suffix}")
     if len(lines) == 1:
         lines.append("No matching payments.")
-    return "\n".join(lines + ["Source: PostgreSQL finora.transactions"])
+    return "\n".join(lines + ["Source: Local synthetic CSV" if DESKTOP else "Source: PostgreSQL finora.transactions"])
 
 
 def documents():

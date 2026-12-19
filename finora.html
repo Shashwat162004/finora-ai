@@ -22,7 +22,8 @@
 #lab{--pad:20px}#lab h2{margin:0 0 5px}#lab h3{margin:0 0 8px}#lab .box{margin-bottom:15px;padding:var(--pad)}#lab .grid{grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);gap:15px;margin-bottom:0}#lab .cards{gap:12px;margin-bottom:0}#lab .cards strong{font-size:clamp(18px,1.7vw,30px);overflow-wrap:anywhere}#lab .top{margin-bottom:14px}#lab .top p{margin:0}#lab button{font-size:13px}#lab .tools{gap:7px}#lab input,#lab select{background:#0b0f20;font-size:13px;min-width:0}#lab label{display:grid;gap:5px;font-size:13px}#lab summary{cursor:pointer;color:#c6beff;font-weight:600;padding:6px 0}#lab .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}#lab .row label{display:flex;align-items:center}#lab .warn{color:#ffad98}#lab strong,#lab h2,#lab b{overflow-wrap:anywhere}#lab td,#lab th{padding:10px 13px;max-width:350px;overflow:hidden;text-overflow:ellipsis}#lab tr{font-size:13px}#lab .scroll{overflow:auto;max-height:380px}#lab .file{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);padding:16px 0}#lab .file:last-child{padding-bottom:0}#lab .file>div:first-child{max-width:100%}#lab #drop{width:100%;display:flex;align-items:center;flex-direction:column;text-align:center;justify-content:center;gap:10px;min-height:255px;border:1.5px dashed #8063ce;background:radial-gradient(ellipse at 50% 0,#543ca288,transparent 80%),#14142c;position:relative;overflow:hidden;border-radius:20px}#lab #drop.over{background:#184046}#drop .halo{background:linear-gradient(145deg,#9d86ff,#6840db);border-radius:16px;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 0 40px #926bff66}#drop .halo svg{height:29px;width:29px;margin:0}#drop b{font-size:21px}#lab #drop small{font-weight:400;color:#c1bbdf}#lab .source{color:#8bf2d9;letter-spacing:1.2px;font-size:11px}#lab .tabs{margin:16px 0;display:flex;flex-wrap:wrap;gap:7px}#lab .tabs button.active{background:#352861;border-color:#7054ba;color:#d3bfff}#lab .chartBox svg{width:100%;display:block;overflow:visible}#lab .chip{padding:6px 10px;font-size:12px;color:#c7bdff;background:#2b244a}#lab #labMsg{position:sticky;top:5px;z-index:3;overflow-wrap:anywhere}#lab #labMsg:not(:empty){padding:12px;margin:8px 0;background:#252244;border-radius:10px;border:1px solid #594b8a}#lab .assist{background:radial-gradient(ellipse at top right,#35245b,#151831 75%);border-color:#49346e}#lab .assist p{color:#ddd9f6;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}#lab .rank .top{margin-bottom:3px;font-size:13px}#lab .rank{margin-top:12px}#lab .rank span{max-width:65%;overflow-wrap:anywhere}#lab .rank .bar{margin:6px 0}#lab .buttons{display:flex;flex-wrap:wrap;gap:8px}#lab .sla{font-size:12px;color:var(--mut)}#lab .reading{animation:scan 1.5s alternate infinite}@keyframes scan{to{color:#6ffff1}}@media(max-width:1050px){#lab .grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#lab{--pad:13px}#lab .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#lab .cards strong{font-size:17px}#lab .opts{grid-template-columns:repeat(2,minmax(0,1fr))}#lab .row label{font-size:12px}#lab .top{gap:8px}#lab .chartBox svg text{font-size:20px}}
 @media print{body,main,#lab .box,#lab .cards .box{background:white!important;color:black!important;box-shadow:none}aside,header,#lab .noprint,#lab button,#lab input,#lab select,#lab .tabs,#lab .assist,#labMsg{display:none!important}main{margin:0;padding:0}#lab .box{break-inside:avoid;overflow:visible}#lab p,#lab small,#lab .source,#lab .cards .row,#lab .sla{color:#222!important}#lab .grid{display:block}#lab .bar{print-color-adjust:exact}#lab svg text{fill:#333}}
 #lab .calendar{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;margin:17px 0;overflow:auto;align-items:center}#lab .heat{background:color-mix(in srgb,#47e6da var(--tone),#513892);height:22px;min-width:12px;border:0;border-radius:4px;padding:0}#lab .heat:hover{outline:2px solid white}#lab .points svg path:not([stroke-dasharray]){display:none}#lab .points circle{r:4px}#lab [data-day],#lab [data-group]{cursor:pointer}#lab [data-day]:hover{fill:#ffba88;r:6px}#lab button.rank{display:block;width:100%;background:none;border:0;padding:2px 0;color:inherit;text-align:left}#lab button.rank:hover{background:#28264c}#lab .findings{background:linear-gradient(120deg,#251f49,#141831);border-color:#453e73}#lab .findings ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;padding:0 0 0 18px;margin:14px 0 0}#lab .findings li{color:#d7dbf6;overflow-wrap:anywhere}#lab .findings li::marker{color:#4ce8cd}#lab .top .switch{max-width:100%;flex-wrap:wrap}#lab .source{letter-spacing:1.4px;text-transform:uppercase}#lab .cards strong{font-size:clamp(17px,1.6vw,28px)}#lab .ring{max-width:140px}#lab .legend{overflow-wrap:anywhere}#lab .rank .top b{overflow-wrap:anywhere}#lab .switch button{font-size:12px}#lab .chartBox svg circle{transition:fill .15s}#lab .assist .buttons{overflow-wrap:anywhere}@media(max-width:700px){#lab .findings ul{grid-template-columns:1fr}#lab .cards strong{font-size:17px}#lab .heat{height:16px}#lab .calendar{gap:3px}}@media print{#lab .findings li{color:#111}#lab button.rank{display:block!important}}
-#lab .tabs{flex-wrap:wrap}#lab .period31{margin:18px 0}#lab .period31 strong{color:#61ebdb}#lab .box{overflow-wrap:anywhere}#lab .row label{max-width:100%}#chat40{max-height:460px;overflow:auto}#chat40 article{padding:16px;margin:10px 0;background:#101329;border-left:3px solid #947bff;border-radius:10px}#chat40 strong{color:#70ead6}#chat40 p,#draft40{white-space:pre-wrap}#lab .assist details{margin-top:16px;padding-top:16px;border-top:1px solid #424462}#lab summary{cursor:pointer;color:#c1b3ff}#packet40{box-sizing:border-box;width:100%;background:#101327;color:white;font:inherit;padding:16px;border:1px solid #5f5d80;border-radius:12px;margin-bottom:14px}#lab [data-pin].active{background:#6640cc}#lab .chipClear{margin-top:12px;font-size:13px}.delta41{padding:12px;background:#11162b;border-radius:12px}.deltaRow{margin:14px 0}.deltaTrack{background:#242b42;height:9px;border-radius:6px;position:relative;margin:6px 0}.deltaTrack:after{content:"";position:absolute;top:-2px;height:13px;width:1px;background:#afbad0;left:var(--base)}.deltaTrack div{height:100%;border-radius:6px}#chat40{position:relative}</style><body><div id="root"></div><script>
+#lab .tabs{flex-wrap:wrap}#lab .period31{margin:18px 0}#lab .period31 strong{color:#61ebdb}#lab .box{overflow-wrap:anywhere}#lab .row label{max-width:100%}#chat40{max-height:460px;overflow:auto}#chat40 article{padding:16px;margin:10px 0;background:#101329;border-left:3px solid #947bff;border-radius:10px}#chat40 strong{color:#70ead6}#chat40 p,#draft40{white-space:pre-wrap}#lab .assist details{margin-top:16px;padding-top:16px;border-top:1px solid #424462}#lab summary{cursor:pointer;color:#c1b3ff}#packet40{box-sizing:border-box;width:100%;background:#101327;color:white;font:inherit;padding:16px;border:1px solid #5f5d80;border-radius:12px;margin-bottom:14px}#lab [data-pin].active{background:#6640cc}#lab .chipClear{margin-top:12px;font-size:13px}.delta41{padding:12px;background:#11162b;border-radius:12px}.deltaRow{margin:14px 0}.deltaTrack{background:#242b42;height:9px;border-radius:6px;position:relative;margin:6px 0}.deltaTrack:after{content:"";position:absolute;top:-2px;height:13px;width:1px;background:#afbad0;left:var(--base)}.deltaTrack div{height:100%;border-radius:6px}#chat40{position:relative}#lab .audit43{background:linear-gradient(110deg,#302449,#1a203b);border:1px solid #66528d;border-left:4px solid #e7bb78;padding:14px 18px;margin:16px 0;border-radius:12px;color:#f3eaff;line-height:1.65;overflow-wrap:anywhere}#lab .audit43 b{color:#ffcf91}#lab .audit43[hidden]{display:none}
+</style><body><div id="root"></div><script>
 'use strict'
 const isDemo=false
 const el=id=>document.getElementById(id),root=el('root')
@@ -252,21 +253,54 @@ function studio(){
  el('tryDemo').onclick=()=>upload(new File([sampleSales],'Sample sales.csv',{type:'text/csv'}))
  files.forEach((f,i)=>{
  el('edit'+i).onclick=()=>task('Loading columns…',async()=>open(await request('files/'+f.id)))
- el('open'+i).onclick=()=>task('Building dashboard…',async()=>{const info=await request('files/'+f.id);file=info;viz='Trend';mix=false;opts={...info.options};tab=0;report=await request(path('analyze'),opts);dashboard()})
+ el('open'+i).onclick=()=>task('Building dashboard…',async()=>{const info=await request('files/'+f.id);file=info;viz='Trend';mix=false;opts={...info.options};tab=0;if(info.reviewed===false){mapping();return}report=await request(path('analyze'),opts);dashboard()})
  el('del'+i).onclick=()=>{if(confirm('Delete '+f.name+' and its saved settings from this account? This cannot be undone.'))task('Deleting…',async()=>{await request('files/'+f.id,false);await library()})}
  })
  }
  function select(id,title,items,current){
  return '<label>'+esc(title)+'<select id="lab'+id+'">'+items.map(([v,t])=>'<option value="'+esc(v)+'" '+(String(current)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'}
+ function needsCheck(q){return q.raw>0 && q.excluded*10>=q.raw}
+ function audit43(q){
+  const notes=[],reasons=q.reasons
+  if(needsCheck(q))notes.push(num(q.excluded)+' of '+num(q.raw)+' rows excluded ('+(100*q.excluded/q.raw).toFixed(1)+'%). Review the full file before using these results.')
+  if(reasons['Invalid or missing date'])notes.push('Check the date column, blank cells and the order of day and month.')
+  if(reasons['Invalid or missing value'])notes.push('Check the measure for blank cells, text or unsupported number formats.')
+  if(reasons['Other status'])notes.push('The status selection removes rows before analysis. Check which status you want to keep.')
+  if(reasons['Negative value'])notes.push('Check whether negative values represent refunds before excluding them.')
+  if(q.duplicate&&!reasons.Duplicate)notes.push('Exact repeats are included. Confirm whether they represent separate events.')
+  if(q.imputed)notes.push('Median replacements affect totals and averages.')
+  return notes.length?'<div class="audit43" role="status"><b>Check your data</b>'+notes.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>':''
+ }
+ function hints43(reset=false){
+  const idx=+el('labwhen').value, f=file.fields[idx],e=f?.dates,fmt=el('labfmt')
+  const m=+el('labmetric').value,s=file.suggestion,notes=[]
+  fmt.disabled=!f
+  if(!f)fmt.value='day'
+  if(e){
+   if(reset)fmt.value=['mixed','ambiguous'].includes(e.order)?'':e.order==='month'?'month':'day'
+   if(e.order==='mixed')notes.push('Both date orders occur. Standardize the source to YYYY-MM-DD, or choose one order and review the excluded rows.')
+   if(e.order==='ambiguous')notes.push('The file cannot settle the date order. Check '+e.example+' against the source and choose day first or month first.')
+   if(e.day||e.month)notes.push('Dates that only work day first · '+num(e.day)+'   /   only month first · '+num(e.month))
+   if(fmt.value && e[fmt.value==='day'?'month':'day'])notes.push('The selected order will reject '+num(e[fmt.value==='day'?'month':'day'])+' otherwise readable dates.')
+   if(e.invalid+f.missing)notes.push(num(e.invalid+f.missing)+' date cells are blank or unreadable.')
+   if(e.same&&e.order==='neutral')notes.push('These dates read the same in both orders.')
+  }
+  if(m===-1)notes.push('Counting rows. Choose an additive measure to calculate totals.')
+  if(m>=0&&/price|rate|percent|ratio|average|balance/i.test(file.fields[m].name))notes.push('Summing this field may be misleading. For sales, use revenue or sales amount.')
+  if(s.metric>=0&&m!==s.metric)notes.push('Suggested measure · '+file.fields[s.metric].name)
+  el('guide43').textContent=notes.join('  ')
+  el('guide43').hidden=!notes.length
+ }
  function mapping(){
  const h=file.fields.map(x=>x.name),cols=h.map((k,i)=>[i,k])
  const pick=(id,t,empty)=>select(id,t,[[-1,empty],...cols],opts[id])
  const check=(id,t)=>'<label><input type="checkbox" id="lab'+id+'" '+(opts[id]?'checked':'')+'>'+t+'</label>'
  body.innerHTML=`<div class="top"><div><small class="source">DATA PREVIEW</small><h2>${esc(file.name)}</h2><p>${num(file.rows)} rows · ${h.length} columns · Saved locally</p></div>${btn('backLab','All files')}</div>
- <section class="box"><h2>1. Map your columns</h2><p>Check the suggested fields. Select a numeric measure for totals, or use row count for a frequency report.</p><div class="opts">${pick('metric','Measure','Count rows')}${pick('group','Group by','No grouping')}${pick('when','Date','No date')}${select('fmt','Slash dates',[['day','Day first'],['month','Month first']],opts.fmt)}${select('unit','Display unit',['','₹','$','€','£','kWh','MWh','Wh','kg','km','L','min','hours','units'].map(x=>[x,x||'Auto / Number']),opts.unit)}</div>
+ <section class="box"><h2>1. Map your columns</h2><p>Check the suggested fields. Select a numeric measure for totals, or use row count for a frequency report.</p><div class="opts">${pick('metric','Measure','Count rows')}${pick('group','Group by','No grouping')}${pick('when','Date','No date')}${select('fmt','Date order',[['','Choose date order'],['day','Day first'],['month','Month first']],opts.fmt)}${select('unit','Display unit',['','₹','$','€','£','kWh','MWh','Wh','kg','km','L','min','hours','units'].map(x=>[x,x||'Auto / Number']),opts.unit)}</div>
  <div class="opts">${pick('status','Include by status','All rows')}<div id="statusChoices"></div>${select('missing','Blank values',[['exclude','Exclude row'],['median','Fill with median']],opts.missing)}</div>
  <div class="row">${check('trim','Trim whitespace')}${check('dedup','Remove exact duplicate rows')}${check('negative','Exclude negative values')}</div><p style="margin-top:14px">Dates are converted to ISO days. The measure uses a decimal point. Units are labels only. Auto reads explicit units from headers such as energy_kwh. No values are converted.</p>
- ${btn('reviewLab','2. Review changes →','primary')}</section><div id="qualityLab"></div>
+ <div id="guide43" class="audit43" role="status"></div>
+ <div class="row">${btn('suggest43','Use suggested fields')}${btn('reviewLab','2. Review changes →','primary')}</div></section><div id="qualityLab"></div>
  <section class="box"><h2>First eight original rows</h2>${showTable(h,file.sample)}</section>
  <section class="box"><h2>Column profile</h2>${showTable(['Field','Suggested type','Missing','Unique filled values'],file.fields.map(x=>[x.name,x.kind,x.missing,x.distinct]))}</section>`
  back()
@@ -275,8 +309,18 @@ function studio(){
  el('statusChoices').innerHTML=!f?'':f.choices.length?select('accepted','Status to keep',f.choices.map(x=>[x,x]),opts.accepted):'<label>Status to keep<input id="labaccepted" maxlength="100"></label>'
  if(f&&!f.choices.length)el('labaccepted').value=opts.accepted}
  status.onchange=populate;populate()
+ hints43(!file.reviewed)
+ el('labwhen').onchange=()=>hints43(true)
+ el('labfmt').onchange=el('labmetric').onchange=()=>hints43()
+ el('suggest43').onclick=()=>{
+  for(const k of ['when','metric','group'])el('lab'+k).value=file.suggestion[k]
+  el('labunit').value=''
+  el('qualityLab').innerHTML=''
+  notice();hints43(true)
+ }
  body.oninput=()=>{if(el('qualityLab'))el('qualityLab').innerHTML=''}
  el('reviewLab').onclick=()=>task('Checking rows and evaluating models…',async()=>{
+ if(!el('labfmt').value){el('labfmt').focus();throw Error('Choose the date order before reviewing this file.')}
  for(const k of ['metric','group','when','status'])opts[k]=Number(el('lab'+k).value)
  for(const k of ['trim','dedup','negative'])opts[k]=el('lab'+k).checked
  for(const k of ['fmt','missing','unit'])opts[k]=el('lab'+k).value
@@ -284,8 +328,10 @@ function studio(){
  if(opts.metric<0)opts.unit=''
  report=await request(path('analyze'),opts);const q=report.quality
  const area=el('qualityLab')
- area.innerHTML='<section class="box"><h2>Review before saving</h2>'+quality(q)+'<h3>Cleaned preview</h3>'+showTable(h,report.sample.slice(0,4))+'<p>Saving updates your analysis settings. Your original rows are retained.</p><div class="buttons">'+(q.kept?btn('saveLab','Save & open dashboard','primary'):'')+(q.excluded?btn('reject','Excluded rows ↓'):'')+'</div></section>'
- if(el('saveLab'))el('saveLab').onclick=()=>task('Saving…',async()=>{report=await request(path('save'),opts);tab=0;dashboard();window.scrollTo(0,0)})
+ area.innerHTML='<section class="box"><h2>Review before saving</h2>'+audit43(q)+quality(q)+'<h3>Cleaned preview</h3>'+showTable(h,report.sample.slice(0,4))+'<p>Saving updates your analysis settings. Your original rows are retained.</p><div class="buttons">'+(q.kept?btn('saveLab','Save & open dashboard','primary'):'')+(q.excluded?btn('reject','Excluded rows ↓'):'')+'</div></section>'
+ if(el('saveLab'))el('saveLab').onclick=()=>task('Saving…',async()=>{
+ if(needsCheck(q)&&!confirm('Exclude '+num(q.excluded)+' of '+num(q.raw)+' rows from analysis? Original rows stay saved. Cancel to review settings.'))return
+ report=await request(path('save'),opts);file.reviewed=true;tab=0;dashboard();window.scrollTo(0,0)})
  if(el('reject'))el('reject').onclick=()=>download('rejected')
  area.scrollIntoView({block:'start'})})
  }
@@ -343,6 +389,88 @@ function studio(){
  function refresh(changes){task('Updating results…',async()=>{
  const next={...opts,page:0,question:'',...changes}
  const data=await request(path('analyze'),next);opts=next;report=data;dashboard()})}
+ function liveDataset(scope){
+  body.innerHTML=`<section class="box assist"><div class="top"><div><small class="source">MY DATA / LIVE</small><h2>${esc(file.name)}</h2><small>${esc(scope)}</small></div><button id="exitStream">← Dashboard</button></div>
+  <div class="row" style="margin:18px 0"><button class="primary" id="savedStream">Replay saved rows</button><button id="watchStream">Watch file</button>
+  <button id="playStream">Pause</button><select id="rateStream" aria-label="Rows per second">${[1,5,25,100,1000].map(n=>'<option '+(n===5?'selected':'')+' value="'+n+'">'+n+(n===1?' row/s':' rows/s')+'</option>').join('')}</select></div>
+  <div id="streamState" role="status"></div><p>Replay follows ${opts.when>=0?'calendar days, then original row order':'original row order'}. Watch checks a file you choose every 5 seconds in desktop Chrome or Edge. Changes appear here only. Leaving this view stops watching.</p></section>
+  <section class="box" id="streamPanel"></section>`
+  const panel=el('streamPanel'),state=el('streamState'),toggle=el('playStream'),rate=el('rateStream')
+  let timer,version=0,events=[],pos=0,sum=0,unit='',raw=0,excluded=0,paused=false
+  const cancel=()=>{version++;clearTimeout(timer)}
+  closeReplay=()=>{cancel();closeReplay=()=>{}}
+  const ok=v=>v===version&&panel.isConnected&&session===token
+  const fmt=x=>esc(display(x,unit))
+  function draw(){
+   const recent=events.slice(Math.max(0,pos-80),pos),vs=recent.map(r=>Number(r[3]))
+   const low=Math.min(...vs,0),high=Math.max(...vs,0)
+   const xy=vs.map((n,i)=>[10+680*i/Math.max(1,vs.length-1),163-145*(n-low)/(high-low||1)])
+   const last=xy.at(-1)
+   panel.innerHTML=`<div class="top"><div><small>Running total</small><h2 style="font-size:30px;color:#60ebd4">${fmt(sum)}</h2></div><div><small>Rows</small><h2>${num(pos)} / ${num(events.length)}</h2></div><div><small>Average</small><h2>${pos?fmt(sum/pos):'—'}</h2></div></div>
+   <small>${excluded} excluded by cleaning · Current date and group filters apply</small>
+   ${last?`<svg viewBox="0 0 700 180" style="display:block;width:100%;max-height:245px" role="img" aria-label="Last ${vs.length} row values"><defs><linearGradient id="streamInk"><stop stop-color="#a18cff"/><stop offset="1" stop-color="#55ead8"/></linearGradient></defs>
+   ${[18,66,115,163].map(y=>'<path d="M10 '+y+'h680" stroke="#ffffff22" stroke-dasharray="4 6"/>').join('')}
+   <polyline points="${xy.join(' ')}" stroke="url(#streamInk)" stroke-width="3" fill="none"/><circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#60ebd4"/></svg>`:'<p>No matching rows.</p>'}
+   <small>Latest ${vs.length} values · ${fmt(low)} to ${fmt(high)}</small>
+   ${showTable(['Source row','Date','Group','Value'],recent.slice(-6).reverse().map(([i,d,g,x])=>[i,d||'—',g||'—',display(+x,unit)]))}`
+  }
+  async function read(blob,v){
+   const data=await request('stream/'+file.id,blob||new File([],'snapshot'),null,{'X-View':encodeURIComponent(JSON.stringify({...opts,question:'',search:''})),'X-Watch':blob?'yes':'no'})
+   if(!ok(v))return false
+   events=data.events;unit=data.unit;raw=data.raw;excluded=data.excluded;pos=sum=0
+   return true
+  }
+  function tick(v){
+   if(!ok(v)||paused)return
+   const speed=+rate.value,stop=Math.min(events.length,pos+Math.max(1,speed/5))
+   while(pos<stop)sum+=Number(events[pos++][3])
+   draw()
+   if(pos===events.length){state.textContent='Replay complete · Saved snapshot';toggle.disabled=true;return}
+   state.textContent='Replaying saved rows'
+   timer=setTimeout(()=>tick(v),Math.max(200,1000/speed))
+  }
+  async function start(){
+   cancel();const v=version
+   state.textContent='Reading saved rows…';panel.replaceChildren();paused=false;toggle.disabled=true;toggle.textContent='Pause';rate.disabled=false
+   try{if(await read(null,v)){toggle.disabled=false;tick(v)}}catch(e){if(ok(v))state.textContent=e.message}
+  }
+  toggle.onclick=()=>{paused=!paused;clearTimeout(timer);toggle.textContent=paused?'Resume':'Pause';if(paused)state.textContent='Paused';else tick(version)}
+  el('savedStream').onclick=start
+  el('exitStream').onclick=()=>{closeReplay();dashboard()}
+  el('watchStream').onclick=async()=>{
+   if(!window.showOpenFilePicker)return notice('Use desktop Chrome or Edge to watch a local file.',true)
+   let handle
+   const original=version
+   try{[handle]=await window.showOpenFilePicker()}catch(e){if(e.name!=='AbortError')notice(e.message,true);return}
+   if(!ok(original))return
+   if(handle.name.toLowerCase()!==file.name.toLowerCase())return notice('Select the same filename as the imported dataset.',true)
+   notice();cancel();const v=version
+   toggle.disabled=rate.disabled=true;panel.replaceChildren();state.textContent='Reading file…'
+   let stamp='',lastCheck=0
+   async function poll(){
+    if(!ok(v))return
+    try{
+     if(Date.now()-lastCheck>=60000){
+      await api('/auth/me')
+      if(!ok(v))return
+      lastCheck=Date.now()
+     }
+     const blob=await handle.getFile()
+     if(!ok(v))return
+     const id=blob.lastModified+'-'+blob.size
+     if(id!==stamp){
+      if(blob.size>10485760)throw Error('File exceeds 10 MiB.')
+      if(!await read(blob,v))return
+      pos=events.length;sum=events.reduce((t,r)=>t+Number(r[3]),0);draw();stamp=id
+     }
+     state.textContent=(needsCheck({raw,excluded})?'Check excluded rows · ':'')+'Watching '+handle.name+' · Checked '+new Date().toLocaleTimeString()
+    }catch(e){if(ok(v))state.textContent='Refresh failed · Showing last valid view if available · '+e.message}
+    if(ok(v))timer=setTimeout(poll,5000)
+   }
+   poll()
+  }
+  start()
+ }
  function dashboard(){
  body.oninput=null
  const d=report,s=d.summary,q=d.quality,f=d.forecast,h=file.fields.map(x=>x.name),unit=d.unit
@@ -477,8 +605,9 @@ function studio(){
  el('save40').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Finora · Groq draft · verify before use\n',a4.draft],{type:'text/plain'}));a.download='Finora-AI-Draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  }
  const scope=[s.metric,opts.group>=0?'by '+h[opts.group]:'',opts.status>=0?'Status '+opts.accepted:'',opts.start,opts.end,opts.category].filter(Boolean).join(' · ')
- body.innerHTML=`<div class="top"><div><small class="source">${esc(d.domain)} · Personal dataset</small><h2>${esc(file.name)}</h2><p>${esc(scope)}</p></div><div class="tools">${btn('backLab','All files')}${btn('configLab','Configure')}${btn('exportLab','Excel ↓','primary')}${btn('csvLab','CSV ↓')}${btn('pdfLab','Print / PDF')}</div></div>
+ body.innerHTML=`<div class="top"><div><small class="source">${esc(d.domain)} · Personal dataset</small><h2>${esc(file.name)}</h2><p>${esc(scope)}</p></div><div class="tools">${btn('liveData','Live view','primary')}${btn('backLab','All files')}${btn('configLab','Configure')}${btn('exportLab','Excel ↓','primary')}${btn('csvLab','CSV ↓')}${btn('pdfLab','Print / PDF')}</div></div>
  <div class="row noprint" style="margin-bottom:16px">${opts.when<0?'':'<label>From<input type="date" id="since" value="'+(opts.start||'')+'"></label><label>To<input type="date" id="until" value="'+(opts.end||'')+'"></label>'}${opts.group<0?'':d.categories?select('cat','Group',[[-1,'All'],...d.categories.map((v,i)=>[i,v||'(blank)'])],d.categories.indexOf(opts.category)):'<label>Exact group<input id="groupValue"></label>'}${opts.when>=0||opts.group>=0?btn('applyLab','Apply')+btn('resetLab','Reset','plain'):''}</div>
+ ${audit43(q)}
  ${cards([[opts.metric<0?'Row count':energy?'Energy use':d.domain==='Sales'?'Total sales':'Total',fmt(s.total),esc(d.label)],[energy?'Readings':'Rows',num(s.n),num(q.kept)+' before filters'],[opts.metric<0?'Groups':'Average',opts.metric<0?num(d.groupCount):fmt(s.average),opts.metric<0?'In view':'Median '+fmt(s.median)],['Outliers',d.bounds?num(d.outliers):'—','IQR screening']])}
  <div class="tabs noprint">${['Dashboard','Quality','Forecast','Rows','Compare & investigate','Explore'].map((v,i)=>btn('tabLab'+i,v,i===tab?'active':'')).join('')}</div>
  ${tab===5?studio40():tab===4?compareStudio():tab===0?`<div class="grid"><section class="box">${d.trend.length?panel(d,unit):'<h2>Distribution</h2>'+showTable(['Minimum','Median','Maximum'],[[fmt(s.low),fmt(s.median),fmt(s.high)]])}</section><section class="box"><div class="top"><h2>${opts.group<0?'All rows':esc(gname.charAt(0).toUpperCase()+gname.slice(1))}</h2>${canMix?btn('mixLab',mix?'Rankings':'Share chart','chip'):''}</div><small>${opts.group<0?'Choose a group in Configure':('Top '+d.groups.length+' of '+d.groupCount+' · Choose a group to filter')}</small>${mix&&canMix?distribution(d,unit):ranks}</section></div>`:tab===1?`<section class="box"><h2>Cleaning · Full file</h2>${quality(q)}${q.excluded?btn('reject','Download excluded rows'):''}</section><section class="box"><h2>Unusual values · Current view</h2>${d.bounds?'<p>Values below '+fmt(d.bounds[0])+' or above '+fmt(d.bounds[1])+'. Fences use 1.5 times the interquartile range. These flags need review and do not establish fraud. Showing up to 30.</p>'+showTable(['Source record','Day','Group','Value'],d.flags.map(([i,t,g,v])=>[i,t,g,fmt(v)])):'<p>Choose a numeric measure with at least eight observations.</p>'}</section>`:tab===2?'<section class="box">'+fbody+'</section>':`<section class="box"><div class="top"><h2>Cleaned rows · ${num(d.matches)} matches</h2><form class="row noprint" id="findLab"><input id="termLab" aria-label="Search rows" maxlength="100" placeholder="Find in table"><button>Search</button></form></div><p>Search affects this table only. Exports include all filtered rows.</p>${showTable(h,d.sample)}<div class="row noprint">${btn('prevLab','Previous')} Page ${opts.page+1} ${btn('nextLab','Next')}</div></section>`}
@@ -493,7 +622,7 @@ function studio(){
  body.querySelectorAll('.cards .metric').forEach((item,i)=>item.innerHTML=icon(symbols[i]))
  bindVisuals(d)
  if(tab===4)bind31()
- back();el('configLab').onclick=mapping
+ el('liveData').onclick=()=>liveDataset(scope);back();el('configLab').onclick=mapping
  el('exportLab').onclick=()=>download('xlsx');el('csvLab').onclick=()=>download('csv');el('pdfLab').onclick=()=>window.print()
  if(el('reject'))el('reject').onclick=()=>download('rejected')
  if(el('groupValue'))el('groupValue').value=opts.category||''
@@ -511,15 +640,15 @@ function studio(){
 }
 
 function shell(u={username:'Guest',role:'Public demo'}){
- stopSky();icons[6]='M3 6Q3 2 12 2T21 6V18Q21 22 12 22T3 18ZM3 6Q3 10 12 10T21 6M3 12Q3 16 12 16T21 12';icons[5]='M2 12H7L10 3L14 21L17 12H22';const pages=['Overview','Analytics','Risk review','Forecast','Copilot','Live replay','My data']
- root.innerHTML=`<aside>${brand}<div class="label">WORKSPACE</div><nav>${[0,6,5,1,2,3,4].map(i=>!analyst&&i===1?'':`<button data-page="${i}">${icon(i)}${pages[i]}</button>`).join('')}</nav><div class="bottom"><a href="${isDemo?'https://github.com/Shashwat162004/finora-ai':'/docs'}" target="_blank" rel="noopener">${isDemo?'GitHub':'API docs'} ${icon('M5 19L19 5M5 5h14v14')}</a><div class="user"><div class="avatar">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}</div><div>${esc(u.username)}<br><small>${esc(u.role)}</small></div></div>${isDemo?'':'<button class="plain" id="logout">Sign out</button>'}</div></aside><main><header><div><h1 id="title"></h1><p><span class="dot"></span>${isDemo?'Interactive demo':'Local workspace'} &nbsp;·&nbsp; Synthetic payments</p></div><div class="tools"><button id="launch"><span class="dot"></span>Live replay</button><button id="filterBtn">${icon('M3 7h11m4 0h3M3 17h4m4 0h10M14 4h4v6h-4zM7 14h4v6H7z')}Filters</button><button id="chatBtn" class="primary">${icon(4)}Ask Finora</button></div></header><div id="view"></div></main><dialog aria-label="Finora Copilot" id="chat"></dialog>`
+ stopSky();icons[6]='M3 6Q3 2 12 2T21 6V18Q21 22 12 22T3 18ZM3 6Q3 10 12 10T21 6M3 12Q3 16 12 16T21 12';icons[5]='M2 12H7L10 3L14 21L17 12H22';const pages=['Overview','Analytics','Risk review','Forecast','Copilot','Demo replay','My data']
+ root.innerHTML=`<aside>${brand}<div class="label">WORKSPACE</div><nav>${[0,6,5,1,2,3,4].map(i=>!analyst&&i===1?'':`<button data-page="${i}">${icon(i)}${pages[i]}</button>`).join('')}</nav><div class="bottom"><a href="${isDemo?'https://github.com/Shashwat162004/finora-ai':'/docs'}" target="_blank" rel="noopener">${isDemo?'GitHub':'API docs'} ${icon('M5 19L19 5M5 5h14v14')}</a><div class="user"><div class="avatar">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 5 0 0 1 16 0v2')}</div><div>${esc(u.username)}<br><small>${esc(u.role)}</small></div></div>${isDemo?'':'<button class="plain" id="logout">Sign out</button>'}</div></aside><main><header><div><h1 id="title"></h1><p><span class="dot"></span>${isDemo?'Interactive demo':'Local workspace'} &nbsp;·&nbsp; Synthetic payments</p></div><div class="tools"><button id="launch"><span class="dot"></span>Demo replay</button><button id="filterBtn">${icon('M3 7h11m4 0h3M3 17h4m4 0h10M14 4h4v6h-4zM7 14h4v6H7z')}Filters</button><button id="chatBtn" class="primary">${icon(4)}Ask Finora</button></div></header><div id="view"></div></main><dialog aria-label="Finora Copilot" id="chat"></dialog>`
  if(!isDemo)el('logout').onclick=()=>login()
  el("launch").onclick=()=>document.querySelector("[data-page='5']").click()
  initChat()
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  let i=+b.dataset.page;if(i===4){if(el('lab')){if(el('queryLab')){el('queryLab').scrollIntoView({block:'center'});el('queryLab').elements[0].focus()}else el('labMsg').textContent='Open a dataset to ask questions.';return}return el('chat').showModal()}
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b))
- closeReplay();el('launch').hidden=i!==0;el('title').textContent=pages[i];el('chatBtn').hidden=i===6;document.querySelector('header p').textContent=i===6?'Private workspace · Local storage':'Local workspace · Synthetic payments';serial++;snapshot=null;el('filterBtn').hidden=i!==0;el('view').innerHTML=''
+ closeReplay();el('launch').hidden=i!==0;el('title').textContent=pages[i];el('chatBtn').hidden=i===6;document.querySelector('header p').textContent=i===6?'Desktop 4.3 · Local storage':'Local workspace · Synthetic payments';serial++;snapshot=null;el('filterBtn').hidden=i!==0;el('view').innerHTML=''
  ;[overview,analytics,risk,forecast,null,replay,studio][i]()})
  document.querySelector('nav button').click()
 }
@@ -598,7 +727,7 @@ function initChat(){
  async function reply(q){
  const s=q.toLowerCase()
  if(replayStats&&/current|replay|total|numbers|volume|success|fail|attempt|city|leading|payment/.test(s)&&!s.startsWith('report:'))return replayStats
- if(/replay/.test(s))return 'Choose Live replay to watch 258 synthetic payments. Change speed, pause or restart at any time.'
+ if(/replay/.test(s))return 'For uploads, choose My data → Open → Live view. Choose Demo replay to watch 258 synthetic payments. Change speed, pause or restart at any time.'
  if(live&&/^report:/i.test(q)){const d=await api('/api/copilot',{question:q,use_groq:el('groq').checked});return (d.mode==='groq'?'Groq AI':'Local report')+' · '+d.answer}
  if(/filter|reset/.test(s))return 'On Overview, open Filters. Pick a category or dates in IST and click Apply. Reset restores all totals. The reports below the cards always use the full dataset.'
  if(/account|login|sign in|register/.test(s))return isDemo?'This demo is open to everyone. To create an account, run the Docker app and choose Create account on its sign-in screen.':'Sign out, choose Create account, then enter a new username and a passphrase of at least 15 characters. New accounts have viewer access.'

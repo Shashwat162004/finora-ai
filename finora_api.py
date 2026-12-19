@@ -13,6 +13,8 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 
+import os
+DESKTOP = os.environ.get('FINORA_NATIVE') == '1'
 import psycopg
 from dotenv import dotenv_values
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -25,7 +27,7 @@ from src.ai_assistant import finora_groq as bot
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
 app = FastAPI(title="FINORA AI", version="0.15.0", description=(
-    "Local synthetic demo. Payments use live PostgreSQL. ML reports are saved snapshots. "
+    "Local synthetic demo. Payments use the configured local data source. ML reports are saved snapshots. "
     "All date filters are inclusive, in IST. Register and log in. Paste access_token into Authorize."))
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
@@ -83,6 +85,10 @@ def home():
 
 @app.get("/health", tags=["System"])
 def health():
+    if DESKTOP:
+        from finora_local import initialize
+        initialize()
+        return {"status":"ok","database":"sqlite","synthetic":True,"desktop":True}
     with database() as db:
         db.execute("SELECT 1 FROM finora.transactions LIMIT 1")
     return {"status":"ok", "database":"connected", "synthetic":True}
@@ -109,13 +115,19 @@ def overview(start: date | None = None, end: date | None = None,
         FROM finora.transactions"""
     if where:
         sql += " WHERE " + " AND ".join(where)
-    with database() as db:
-        n, paid, total, customers = db.execute(sql, params).fetchone()
+    if DESKTOP:
+        from finora_local import select
+        sql = sql.replace("(%s::date::timestamp AT TIME ZONE 'Asia/Kolkata')", "?")
+        sql = sql.replace("((%s::date + 1)::timestamp AT TIME ZONE 'Asia/Kolkata')", "date(?, '+1 day')")
+        n, paid, total, customers = select(sql, [v.isoformat() if isinstance(v,date) else v for v in params])[0]
+    else:
+        with database() as db:
+            n, paid, total, customers = db.execute(sql, params).fetchone()
     return {"attempts":n, "successful":paid, "failed":n-paid, "paying_customers":customers,
             "success_pct":round(100*paid/n, 2) if n else None,
             "successful_volume_inr":format(Decimal(total)/100, ".2f"),
             "average_payment_inr":format(Decimal(total)/100/paid, ".2f") if paid else None,
-            "source":"finora.transactions", "synthetic":True}
+            "source":"Local synthetic CSV" if DESKTOP else "finora.transactions", "synthetic":True}
 
 
 @api.get("/api/analytics/{group}", dependencies=[Depends(auth.analyst)], tags=["Reports"])
@@ -167,7 +179,7 @@ def ask(body: Question):
     cfg = config()
     if body.use_groq and not cfg.get("GROQ_API_KEY"):
         raise HTTPException(503, "Groq key missing. Use local mode or set GROQ_API_KEY.")
-    if not is_report and "txn" not in q.lower() and not cfg.get("FINORA_DB_PASSWORD"):
+    if not DESKTOP and not is_report and "txn" not in q.lower() and not cfg.get("FINORA_DB_PASSWORD"):
         raise HTTPException(503, "Missing database configuration.")
     try:
         text = bot.answer(q, cfg, remote=body.use_groq)

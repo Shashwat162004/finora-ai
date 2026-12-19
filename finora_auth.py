@@ -17,7 +17,11 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
+import os
+DESKTOP = os.environ.get('FINORA_NATIVE') == '1'
 DB = Path.home() / ".finora" / "users.sqlite3"
+if DESKTOP:
+    DB = DB.parent / "desktop" / DB.name
 KEY = secrets.token_bytes(32)
 hasher = PasswordHasher()
 dummy = hasher.hash(secrets.token_urlsafe())
