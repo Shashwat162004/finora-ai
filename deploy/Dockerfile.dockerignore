@@ -16,3 +16,4 @@ src/database/*
 src/ai_assistant/*
 !src/ai_assistant/copilot.py
 !src/ai_assistant/finora_groq.py
+!finora_studio.py

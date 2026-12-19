@@ -13,3 +13,15 @@ def workspace():
         "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
         "X-Content-Type-Options": "nosniff",
     })
+
+from finora_studio import router as studio_router
+app.include_router(studio_router)
+
+
+@app.middleware("http")
+async def private_workspace(request,call_next):
+    result=await call_next(request)
+    if request.url.path.startswith(('/studio/','/auth/')):
+        result.headers['Cache-Control']='no-store'
+        result.headers['X-Content-Type-Options']='nosniff'
+    return result
