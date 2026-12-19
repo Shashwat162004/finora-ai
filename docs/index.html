@@ -78,7 +78,7 @@ function overview(){
  load('live',async()=>{
  const d=await api('/api/overview?'+params)
  return cards([['Successful volume',vol(d.successful_volume_inr),money(d.successful_volume_inr)],['Payment attempts',num(d.attempts),num(d.successful)+' successful'],['Success rate',pct(d.success_pct),num(d.failed)+' failed'],['Average payment',money(d.average_payment_inr),num(d.paying_customers)+' paying customers']])})}
- f.onsubmit=e=>{e.preventDefault();update()};el('reset').onclick=()=>{f.reset();update()};update()
+ f.onsubmit=e=>{e.preventDefault();update()};el('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(f);update()};update()
  if(analyst){
  load('trend',async()=>{
  const rows=(await api('/api/analytics/monthly?limit=366')).rows
