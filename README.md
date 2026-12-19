@@ -1,3 +1,45 @@
+<!-- FINORA-PORTFOLIO-1 -->
+# Finora AI | Payment and dataset analytics
+
+[Explore campus energy](https://shashwat162004.github.io/finora-ai/campus.html) · [Payments demo](https://shashwat162004.github.io/finora-ai/) · [Sample dataset](examples/Campus-Energy.json)
+
+**Which building drove the increase in electricity use?** The answer depends on the comparison.
+
+| Question | Result | Evidence |
+|---|---|---|
+| What changed on July 27? | Labs contributed 90.5% of the increase | 925 kWh against a mean of 355.75 kWh on the previous four Mondays |
+| What changed in the last week? | The Library contributed 89 of 120 extra kWh | August 24–30 compared with August 17–23 |
+| Which building used the most over 91 days? | Hostels | 39,455 of 113,710 kWh |
+
+Open `docs/campus.html` offline or try the browser demo. These synthetic readings show where usage changed. Confirming a cause would require meter checks and operating records.
+
+![Finora Studio sample sales dashboard](media/Dashboard.png)
+
+## Reproduce the analysis
+
+1. In local Studio, open **My data** and import `examples/Campus-Energy.json`.
+2. Select `energy_kwh`, `building` and `reading_date`. Remove exact duplicates and exclude missing and negative values for this example.
+3. Check that 364 of 367 rows remain. Open **Compare & investigate** and select 7 days.
+4. Ask **Explain the spike**, then **Show a bar chart**.
+
+Run `python -m unittest discover -s tests -p test_campus.py` from the configured development environment.
+
+## How it works
+
+- GitHub Pages serves synthetic browser demos. Local Studio uses FastAPI and SQLite for personal datasets. The payments pipeline uses PostgreSQL.
+- CSV, JSON and XLSX imports support cleaning previews, outlier screening and Excel export. Forecasts compare two baselines with ridge regression and evaluate on a separate week.
+- Supported questions run locally. Optional Groq drafts send reviewed text externally on request. Verify generated answers and use synthetic or approved data.
+
+<details><summary>See the synthetic payments replay</summary>
+
+![Payment replay](media/live1440.png)
+
+</details>
+
+Built by [Shashwat Sahni](https://github.com/Shashwat162004). This portfolio project still needs production deployment testing and an independent security review.
+
+---
+
 # FINORA AI
 
 [Open the interactive demo](https://shashwat162004.github.io/finora-ai/) · [Run locally](SETUP.md) · [Docker guide](deploy/README.md)
