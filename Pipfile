@@ -8,17 +8,23 @@ pandas = "*"
 numpy = "*"
 matplotlib = "*"
 seaborn = "*"
-openpyxl = "*"
 python-dotenv = "*"
 sqlalchemy = "*"
 psycopg = {extras = ["binary"], version = "*"}
 scikit-learn = "*"
 joblib = "*"
+fastapi = "*"
+uvicorn = "*"
+argon2-cffi = "*"
+pyjwt = "*"
+openpyxl = "*"
+reportlab = "*"
 
 [dev-packages]
 pytest = "*"
 black = "*"
 ruff = "*"
+httpx = "*"
 
 [requires]
 python_version = "3.13"

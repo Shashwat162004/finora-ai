@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finora AI · Payments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09111c;color:#f2f6fc;font:15px/1.5 "Segoe UI",system-ui,sans-serif;--mint:#59e2b6;--line:#243243;--dim:#a1b2c9}h1,h2,p{margin:0}h1{font-size:clamp(29px,3vw,40px);letter-spacing:-1.4px}h2{font-size:18px;margin-bottom:15px}small,p,label{color:var(--dim)}small,label{font-size:13px}strong{display:block;font-size:clamp(21px,2vw,32px);letter-spacing:-1px;margin:8px 0;font-variant-numeric:tabular-nums}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.7px}.brand svg{width:34px}.accent,.brand span{color:var(--mint)}
+input,button,select{font:inherit;border:1px solid #324256;border-radius:9px;background:#0b1522;color:inherit;padding:11px 14px;max-width:100%;color-scheme:dark}button{cursor:pointer;font-weight:600;background:var(--mint);color:#08251f;border-color:transparent}button:hover{filter:brightness(1.13)}button:disabled{opacity:.55}button.plain,nav button{background:none;color:var(--dim);border:1px solid transparent;text-align:left}nav button{display:flex;align-items:center;gap:13px;width:100%;margin-bottom:6px}nav svg{width:20px;height:20px}nav button.on,.plain:hover,nav button:hover{color:var(--mint);background:#153131}
+aside{position:fixed;display:flex;flex-direction:column;inset:0 auto 0 0;width:226px;padding:32px 20px;background:#0e1927;border-right:1px solid var(--line)}nav{margin:52px 0 auto}main{margin-left:226px;padding:36px 4vw;max-width:1660px}header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tag{font-size:12px;letter-spacing:.4px;color:var(--mint);background:#12322f;padding:6px 11px;border-radius:30px}header{margin-bottom:26px}.cards,.grid{display:grid;gap:18px;margin:20px 0;grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:1.65fr 1fr}.box{background:#111e2e;border:1px solid var(--line);padding:23px;border-radius:17px;min-width:0;overflow:auto}.cards .box:first-child{background:linear-gradient(125deg,#123631,#102733);border-color:#245044}.cards .box:first-child strong{color:var(--mint)}form.row{justify-content:flex-start;align-items:end}label input:not([type=checkbox]){display:block;color:white;margin-top:6px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--dim);font-weight:500}td:first-child,th:first-child{text-align:left}.bar{height:8px;border-radius:12px;background:#253649;margin:9px 0 22px}.bar i{display:block;height:100%;border-radius:12px}.plot{width:100%;display:block;margin-top:14px}.err{color:#ffb599;white-space:pre-wrap}.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:22px}.spacer{display:none}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 25% 35%,#103d40,transparent 55%),#08111d}.login .box{width:min(420px,100%);padding:36px}.login h1{margin-top:32px;font-size:30px}.login label,.login button,.login input{display:block;width:100%;margin-top:16px}.login .plain{text-align:center}.login .err{margin-top:12px}a{color:var(--dim)}.fill{flex:1;min-width:160px}
+@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}aside{width:196px;padding:22px 10px}main{margin-left:196px}}
+@media(max-width:760px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:12px 16px}nav{grid-area:2/1/3/3;display:flex;overflow:auto;margin:12px 0 0}nav button{white-space:nowrap;width:auto}aside small,aside a{display:none}main{margin:0;padding:20px 14px}.box{padding:16px}.cards{gap:10px}.cards .box{padding:12px}strong{font-size:20px}.login .box{padding:24px}form label{max-width:100%}}
+</style>
+<body><div id="root"></div>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),root=el('root')
+const logo='<div class="brand"><svg viewBox="0 0 36 36" fill="#59e2b6"><path d="M2 4H35L29 11H2ZM2 15H25L19 22H2ZM2 26H15L9 33H2Z"/></svg>Finora <span>AI</span></div>'
+const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M4 20V12M12 20V4M20 20V8','M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6Z M12 8v5m0 3v1','M2 18l7-8 5 4 8-10M15 4h7v7','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z']
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const num=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}),money=x=>x==null?'—':'₹'+num(x),vol=x=>+x>=1e7?'₹'+(+x/1e7).toFixed(2)+' Cr':money(x),pct=x=>x==null?'—':num(x)+'%'
+let token='',analyst=false,serial=0
+async function api(path,data){
+ const auth=token
+ const r=await fetch(path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,cache:'no-store'})
+ if(auth!==token)throw Error('Session changed')
+ if(r.status===401 && auth){login('Session ended. Sign in again.');throw Error('Session ended')}
+ const result=await r.json()
+ if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Check your input and try again.')
+ return result
+}
+function login(msg='',register=false){
+ token='';analyst=false;serial++
+ root.innerHTML=`<div class="login"><form id="sign" class="box">${logo}<h1>${register?'Create a viewer account':'Welcome back'}</h1><p>Explore synthetic payment data.</p><label>Username<input name="username" required pattern="[a-z0-9_]{3,32}" autocomplete="username"></label><label>Password<input name="password" type="password" required minlength="15" maxlength="128" autocomplete="${register?'new':'current'}-password"></label><small>15–128 characters</small><div class="err" role="alert">${esc(msg)}</div><button>${register?'Create account':'Sign in'} →</button><button type="button" class="plain" id="swap">${register?'Back to sign in':'Create a viewer account'}</button></form></div>`
+ el('swap').onclick=()=>login('',!register)
+ el('sign').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,creds=Object.fromEntries(new FormData(f));f.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{if(register)await api('/auth/register',creds)
+ token=(await api('/auth/login',creds)).access_token
+ const user=await api('/auth/me');analyst=user.role==='analyst';shell(user)
+ }catch(err){login(err.message)}}
+}
+function shell(u){
+ const pages=['Overview','Analytics','Risk review','Forecast','Copilot']
+ root.innerHTML=`<aside>${logo}<nav>${pages.map((p,i)=>!analyst&&(i===1||i===4)?'':`<button data-page="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${icons[i]}"/></svg>${p}</button>`).join('')}</nav><a href="/docs" target="_blank" rel="noopener">API docs ↗</a><br class="spacer"><small>${esc(u.username)} · ${esc(u.role)}</small><button class="plain" id="logout">Sign out</button></aside><main><header><h1 id="title"></h1><span class="tag">Synthetic data</span></header><div id="view"></div></main>`
+ el('logout').onclick=()=>login()
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b))
+ el('title').textContent=pages[b.dataset.page];serial++;el('view').innerHTML=''
+ ;[overview,analytics,risk,forecast,copilot][b.dataset.page]()})
+ document.querySelector('nav button').click()
+}
+async function load(id,fn){
+ const node=el(id),s=serial,k=String(Math.random());node.dataset.req=k;node.textContent='Loading…'
+ try{const html=await fn();if(s===serial&&node.dataset.req===k)node.innerHTML=html}
+ catch(err){if(s===serial&&node.dataset.req===k)node.innerHTML='<p class="err">'+esc(err.message)+'</p>'}
+}
+const cards=items=>'<div class="cards">'+items.map(([a,b,c])=>`<div class="box"><small>${a}</small><strong>${b}</strong><small>${c}</small></div>`).join('')+'</div>'
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function bars(rows){return rows.map(([name,text,width],i)=>`<div class="row"><b>${esc(name)}</b>${esc(text)}</div><div class="bar"><i style="width:${Number(width)}%;background:${['#59e2b6','#92a6ff','#ffbc77','#c99bfa'][i%4]}"></i></div>`).join('')}
+function graph(rows){
+ if(!rows.length)return 'No observations'
+ const values=rows.map(x=>Number(x[1])),hi=Math.max(...values)*1.05||1,lo=Math.min(...values)*.95
+ const points=values.map((v,i)=>[82+510*i/Math.max(1,values.length-1),196-172*(v-lo)/(hi-lo)])
+ const path=points.map(p=>p.join(',')).join(' ')
+ return `<svg class="plot" viewBox="0 0 620 240" role="img" aria-label="Successful payment volume in INR"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#59e2b6" stop-opacity=".35"/><stop offset="1" stop-color="#59e2b6" stop-opacity="0"/></linearGradient></defs>
+ ${[0,1,2,3,4].map(i=>`<path d="M82 ${24+43*i}h510" stroke="#2a3b4e"/><text x="0" y="${29+43*i}" fill="#a1b2c9" font-size="13">₹${((hi-(hi-lo)*i/4)/1e5).toFixed(1)} L</text>`).join('')}
+ <polygon points="82,196 ${path} 592,196" fill="url(#fade)"/><polyline points="${path}" fill="none" stroke="#59e2b6" stroke-width="3"/>
+ ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#59e2b6"><title>${esc(rows[i][0])} · ${money(values[i])}</title></circle>${i%Math.ceil(rows.length/12)?'':`<text text-anchor="middle" x="${x}" y="225" fill="#a1b2c9" font-size="13">${esc(rows[i][0])}</text>`}`).join('')}</svg>`
+}
+function overview(){
+ el('view').innerHTML=`<form class="row" id="filters"><label>From · IST<input name="start" type="date"></label><label>Through · IST<input name="end" type="date"></label><select aria-label="Category" name="category"><option value="">All categories</option><option>Travel</option><option>Food</option><option>Shopping</option><option>Electronics</option></select><button>Apply</button><button type="button" class="plain" id="reset">Reset</button></form><div id="live"></div><p>Saved reports · Full dataset, unaffected by filters</p>
+ ${analyst?'<div class="grid"><section id="trend" class="box"></section><section id="mix" class="box"></section></div>':''}<section class="box" style="margin-top:18px" id="segments"></section>`
+ const f=el('filters')
+ function update(){
+ const params=new URLSearchParams([...new FormData(f)].filter(([k,v])=>v))
+ load('live',async()=>{
+ const d=await api('/api/overview?'+params)
+ return cards([['Successful volume',vol(d.successful_volume_inr),money(d.successful_volume_inr)],['Payment attempts',num(d.attempts),num(d.successful)+' successful'],['Success rate',pct(d.success_pct),num(d.failed)+' failed'],['Average payment',money(d.average_payment_inr),num(d.paying_customers)+' paying customers']])})}
+ f.onsubmit=e=>{e.preventDefault();update()};el('reset').onclick=()=>{f.reset();update()};update()
+ if(analyst){
+ load('trend',async()=>{
+ const rows=(await api('/api/analytics/monthly?limit=366')).rows
+ return '<h2>Monthly payment volume</h2><small>'+esc(rows[0]?.segment)+' to '+esc(rows.at(-1)?.segment)+' · INR in lakhs</small>'+graph(rows.map(r=>[new Date(r.segment+'-01T12:00:00').toLocaleString('en',{month:'short'}),r.volume_inr]))})
+ load('mix',async()=>{
+ const rows=(await api('/api/analytics/category')).rows,total=rows.reduce((a,b)=>a+Number(b.volume_inr),0)
+ return '<h2>Category mix</h2>'+bars(rows.map(r=>[r.segment,vol(r.volume_inr)+' · '+pct(100*r.volume_inr/(total||1)),100*r.volume_inr/(total||1)]))})}
+ load('segments',async()=>'<h2>Customer segments</h2>'+table(['Segment','Customers','Volume share','Median payments','Median volume'],(await api('/api/segments')).segments.map(r=>[r.segment,num(r.customers),pct(r.volume_share_pct),num(r.median_payments),money(r.median_volume_inr)])))
+}
+function analytics(){
+ el('view').innerHTML='<div class="row"><p>Saved report · Up to 20 rows per page</p><select id="group" aria-label="Group">'+['city','merchant','customer','monthly','daily','hourly','category','payment_method','device'].map(g=>'<option value="'+g+'">'+g.replace('_',' ')+'</option>').join('')+'</select></div><section id="results" class="box" style="margin:20px 0"></section><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>'
+ let offset=0
+ function show(){
+ const group=el('group'),prev=el('prev'),next=el('next')
+ prev.disabled=next.disabled=group.disabled=true
+ load('results',async()=>{
+ try{const d=await api('/api/analytics/'+group.value+'?limit=20&offset='+offset)
+ prev.disabled=offset===0;next.disabled=offset+20>=d.total
+ return table(['Group','Attempts','Paid','Success rate','Volume'],d.rows.map(r=>[r.segment,num(r.attempts),num(r.successful),pct(r.success_pct),money(r.volume_inr)]))}finally{group.disabled=false}})}
+ el('group').onchange=()=>{offset=0;show()};el('prev').onclick=()=>{offset-=20;show()};el('next').onclick=()=>{offset+=20;show()};show()
+}
+function risk(){
+ el('view').innerHTML='<p>Saved test results · Top 1% selected for manual review</p><div id="metrics"></div>'+(analyst?'<form id="search" class="row"><input aria-label="Payment ID" required value="TXN089954"><button>Look up payment</button></form><div id="case" class="box" style="margin-top:22px"></div>':'')
+ load('metrics',async()=>{const d=await api('/api/fraud/metrics');return cards([['Reviewed',num(d.reviewed),'Payment attempts'],['Flagged correctly',num(d.true_positives),num(d.false_positives)+' false positives'],['Precision',pct(100*d.precision),'Among reviewed'],['Recall',pct(100*d.recall),num(d.missed)+' missed']])})
+ if(!analyst)return
+ const f=el('search');f.onsubmit=e=>{e.preventDefault();load('case',async()=>{
+ const c=(await api('/api/fraud/review/'+encodeURIComponent(f.elements[0].value.trim()))).case
+ const entries=Object.entries(c.factors).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
+ return `<h2>${esc(c.id)} · ${money(c.amount)} · ${esc(c.category)}</h2><p>Model score ${pct(100*c.risk)} · Simulated label ${c.label?'fraud':'non-fraud'}</p><br>`+table(['Factor','Contribution to log-odds'],entries.map(([k,v])=>[k,(v>0?'+':'')+v.toFixed(3)]))})};f.requestSubmit()
+}
+function forecast(){load('view',async()=>{
+ const {daily,metrics:m}=await api('/api/forecast')
+ return '<p>Saved forecast · Successful payments after '+esc(m.last_observation)+'</p>'+cards([['Forecast total',vol(m.forecast_total_inr),num(daily.length)+' days'],['Daily error',money(m.test.daily_mae_inr),'Mean absolute error'],['Model WAPE',pct(m.test.wape_pct),esc(m.selected)],['Baseline WAPE',pct(m.historical_mean_test.wape_pct),'Historical mean']])+'<div class="grid"><section class="box"><h2>Daily forecast · INR in lakhs</h2><p>Lower WAPE is better. '+(m.test.wape_pct>m.historical_mean_test.wape_pct?'The historical mean performed better on the test data.':'')+'</p>'+graph(daily.map(r=>[r.date.slice(8),r.forecast_inr]))+'</section><section class="box" style="max-height:440px">'+table(['Date','Forecast'],daily.map(r=>[r.date,money(r.forecast_inr)]))+'</section></div>'})}
+function copilot(){
+ const samples=['Report: Compare customer segments','Report: How many fraud cases did the model miss?','Payments in January 2026','Why was TXN089954 flagged?']
+ el('view').innerHTML=`<section class="box"><h2>Ask about payments</h2><p>Choose a supported question or enter your own using the same pattern.</p><br>${samples.map(q=>'<button class="plain sample">'+q+'</button>').join('')}<br><br><form id="ask"><div class="row"><input class="fill" aria-label="Question" required maxlength="400" value="${samples[0]}"><button>Ask Finora</button></div><br><label><input type="checkbox"> Allow Groq to receive the report question and matching evidence. Segment comparisons stay local.</label></form><div class="answer" id="answer" aria-live="polite"></div></section>`
+ const f=el('ask'),q=f.elements[0],opt=f.elements[2]
+ q.oninput=()=>{opt.disabled=!q.value.trim().toLowerCase().startsWith('report:');if(opt.disabled)opt.checked=false}
+ document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{q.value=b.textContent;q.oninput();q.focus()})
+ f.onsubmit=e=>{e.preventDefault();load('answer',async()=>{const d=await api('/api/copilot',{question:q.value,use_groq:opt.checked});return '<span class="tag">'+(d.mode==='groq'?'Groq':'Local')+'</span><br><br>'+esc(d.answer)})}
+}
+login()
+</script></body></html>
