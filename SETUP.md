@@ -1,6 +1,14 @@
-# Run FINORA AI locally
+# Finora AI · Windows setup
 
-Use the public [browser demo](https://shashwat162004.github.io/finora-ai/) to explore without installing anything. For the full application, use the steps below from the repository root. Commands target Windows PowerShell. The original project used Python 3.13, Pipenv and PostgreSQL 18.
+## Already using Desktop 4.3?
+
+Open **Finora AI** from the desktop. The Python icon belongs to the control window. **X** minimizes it. **Stop Finora** shuts down the server. Closing the browser leaves it running.
+
+The dashboard opens at [127.0.0.1:8020/app](http://127.0.0.1:8020/app). If the browser reports a refused connection, reopen the shortcut and check [health](http://127.0.0.1:8020/health) for `"desktop": true`. Check `%LOCALAPPDATA%\FinoraAI\desktop.log` for startup errors. This setup uses the existing generated snapshot and needs no running Docker or PostgreSQL service.
+
+## Starting from a fresh clone
+
+For a quick tour, open the [payments demo](https://shashwat162004.github.io/finora-ai/) or [campus case study](https://shashwat162004.github.io/finora-ai/campus.html). To run the full project, generate the synthetic snapshot once using steps 1–3. Then choose a launch mode in step 4. Use Windows PowerShell in the repository root with Python 3.13 and Tk support.
 
 ## 1. Prepare the environment
 
@@ -10,9 +18,10 @@ Install Python, Pipenv, Git and PostgreSQL with pgAdmin. Start PostgreSQL.
 git clone https://github.com/Shashwat162004/finora-ai.git
 Set-Location finora-ai
 pipenv sync --dev
+pipenv run python -m pip install defusedxml
 ```
 
-Skip cloning if you have a working copy. Generated data and reports are excluded from Git. Docker also needs those local files, so complete the initial setup before starting Compose.
+Skip cloning if you have a working copy. The extra package supports safe XML parsing for spreadsheets. Generated data and reports are excluded from Git. Docker also needs those local files, so complete the initial setup before starting Compose.
 
 ## 2. Create an isolated database
 
@@ -44,7 +53,26 @@ pipenv run python finora_reports.py
 
 Expect 5,000 customers and 99,000 cleaned payment attempts. Excel and PDF files appear under `reports/exports/`. Only load model files you generated locally. The standalone HTML dashboard is optional and can be generated with `pipenv run python src/visualization/dashboard.py`.
 
-## 4. Launch the application
+## 4. Choose a launch mode
+
+### Desktop on port 8020
+
+Check that `data/processed/clean_transactions.csv` and `reports/analytics/dashboard.json` exist. The launcher writes diagnostics to a local directory. Create it once for a source checkout.
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\FinoraAI" | Out-Null
+pipenv run python Finora.pyw
+```
+
+Register a local viewer and open **My data**. See the [dataset guide](STUDIO.md) for sample imports. Desktop stores accounts and datasets under `%USERPROFILE%\.finora\desktop`. Other launch modes use separate storage.
+
+For analyst access to the synthetic payments demo, run this in another PowerShell terminal at the project root. Replace `demo_user` with your registered username, then sign in again.
+
+```powershell
+pipenv run python -c "import os; os.environ['FINORA_NATIVE']='1'; import finora_auth; finora_auth.set_role('demo_user','analyst')"
+```
+
+### PostgreSQL development server on port 8000
 
 ```powershell
 pipenv run python -m uvicorn finora_web:app --host 127.0.0.1 --port 8000
@@ -60,7 +88,17 @@ Sign in again after changing roles. Viewers see summaries, segments, risk metric
 
 Accounts persist in the user's home directory under `.finora`. The local app uses Argon2 password hashes and 30-minute bearer tokens. A role change invalidates that user's old tokens. A server restart invalidates all tokens. Run one process for this demo. Keep it on localhost.
 
-## 5. Check the snapshot
+## 5. Run the tests
+
+The following focused suites use test data and temporary storage. They can run after step 1 without a running PostgreSQL service.
+
+```powershell
+pipenv run python -m unittest discover -s tests -p test_import43.py -v
+pipenv run python -m unittest discover -s tests -p test_studio.py -v
+pipenv run python -m unittest discover -s tests -p test_campus.py -v
+```
+
+For the full synthetic payment snapshot, start PostgreSQL and run these checks after generating the reports.
 
 ```powershell
 pipenv run python -m unittest discover -s tests -p test_finora.py -v

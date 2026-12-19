@@ -1,7 +1,14 @@
-<!-- FINORA-PORTFOLIO-1 -->
-# Finora AI | Payment and dataset analytics
+# Finora AI · Desktop 4.3
 
-[Explore campus energy](https://shashwat162004.github.io/finora-ai/campus.html) · [Payments demo](https://shashwat162004.github.io/finora-ai/) · [Sample dataset](examples/Campus-Energy.json)
+Finora is a Python desktop app for exploring spreadsheets and investigating unusual changes. Import a file, check which rows count, then trace a spike back to individual records. A separate synthetic payments example shows how the data pipeline, SQL queries and machine learning models work together.
+
+[Try the campus case study](https://shashwat162004.github.io/finora-ai/campus.html) · [Explore payments](https://shashwat162004.github.io/finora-ai/) · [Windows setup](SETUP.md) · [Dataset guide](STUDIO.md)
+
+The browser demos run on embedded synthetic data. Use **My data** on the desktop for file imports, cleaning, replay and file monitoring.
+
+![Finora Studio sales dashboard with a daily trend and regional breakdown](media/Dashboard.png)
+
+## A two-minute investigation
 
 **Which building drove the increase in electricity use?** The answer depends on the comparison.
 
@@ -13,55 +20,43 @@
 
 Open `docs/campus.html` offline or try the browser demo. These synthetic readings show where usage changed. Confirming a cause would require meter checks and operating records.
 
-![Finora Studio sample sales dashboard](media/Dashboard.png)
+### Reproduce it on desktop
 
-## Reproduce the analysis
+1. Import [Campus-Energy.json](examples/Campus-Energy.json) under **My data**. Select **energy_kwh**, **building** and **reading_date**.
+2. Remove exact duplicates, exclude blank measurements and exclude negatives for this example. Review the three excluded records before saving. Expect **364 readings** totaling **113,710 kWh**.
+3. Open **Compare & investigate**. Compare the last seven days, then inspect the July 27 peak. The Library leads the weekly increase. Labs explain most of the single-day spike.
+4. Open **Live view** to replay those readings in date order. **Watch file** checks a selected source file for saved changes about every five seconds. It leaves the stored dataset unchanged.
 
-1. In local Studio, open **My data** and import `examples/Campus-Energy.json`.
-2. Select `energy_kwh`, `building` and `reading_date`. Remove exact duplicates and exclude missing and negative values for this example.
-3. Check that 364 of 367 rows remain. Open **Compare & investigate** and select 7 days.
-4. Ask **Explain the spike**, then **Show a bar chart**.
+## Why check the dates first?
 
-Run `python -m unittest discover -s tests -p test_campus.py` from the configured development environment.
+A month-first sales file can lose every row where the day exceeds 12 if it is read day first. Worse, dates like `09/12/2011` can silently switch months. The [regression test](tests/test_import43.py) reproduces a case where only 508 of 1,330 rows survive the wrong setting. With month first, all 1,330 survive and September 12 stays in September.
 
-## How it works
+Finora counts evidence across the column, prompts for unclear date orders and asks for confirmation when cleaning excludes at least 10% of the file. For sales totals, the suggested measure favors total revenue over unit price. Always check the units and a few source rows.
 
-- GitHub Pages serves synthetic browser demos. Local Studio uses FastAPI and SQLite for personal datasets. The payments pipeline uses PostgreSQL.
-- CSV, JSON and XLSX imports support cleaning previews, outlier screening and Excel export. Forecasts compare two baselines with ridge regression and evaluate on a separate week.
-- Supported questions run locally. Optional Groq drafts send reviewed text externally on request. Verify generated answers and use synthetic or approved data.
+## Architecture
 
-<details><summary>See the synthetic payments replay</summary>
+```mermaid
+flowchart TD
+  U["CSV, XLSX or JSON"] --> S["Studio parser and cleaning rules"]
+  S --> L[("SQLite uploads and mappings")]
+  L --> A["FastAPI on localhost"]
+  P["Synthetic payment CSVs"] --> V["Validate and transform"]
+  V --> D[("PostgreSQL pipeline")]
+  V --> C["Clean payment CSV"]
+  C --> I[("In-memory SQLite at desktop startup")]
+  I --> A
+  D --> R["Saved analytics and model reports"]
+  C --> R
+  R --> A
+  A --> B["Browser dashboard"]
+```
 
-![Payment replay](media/live1440.png)
+- [Finora.pyw](Finora.pyw) starts the local server and opens the browser. The Python control window manages the server lifetime.
+- [finora_local.py](finora_local.py) loads synthetic payments into memory. Persistent accounts and personal datasets use separate SQLite files. Once the demo snapshot exists, desktop runs without Docker or a running PostgreSQL server.
+- [finora_studio.py](finora_studio.py) handles imports, cleaning, comparisons, seven-day projections and exports. Dataset Copilot answers supported questions with local calculations. Optional Groq drafts send text you review to an external service.
+- [run_pipeline.py](run_pipeline.py) validates, transforms and loads the synthetic snapshot. The [setup guide](SETUP.md) covers the separate report-generation steps. A fresh clone needs these generated files for the complete desktop experience.
 
-</details>
-
-Built by [Shashwat Sahni](https://github.com/Shashwat162004). This portfolio project still needs production deployment testing and an independent security review.
-
----
-
-# FINORA AI
-
-[Open the interactive demo](https://shashwat162004.github.io/finora-ai/) · [Run locally](SETUP.md) · [Docker guide](deploy/README.md)
-
-FINORA AI follows a payment from raw CSV to a PostgreSQL dashboard and a fraud review queue. I built it to answer three questions. How much money actually moved? Which payments deserve a closer look? Does a forecast improve on a simple average?
-
-The project uses **synthetic Indian payment data** from December 2025 through November 2026. All amounts are in INR. No actual funds move.
-
-## Try it in a minute
-
-1. Open **Overview** and choose **Electronics**. Select **Apply** to see 9,863 attempts and ₹16.57 crore in successful payments. Filters affect the four summary cards. The charts below retain the full dataset for context.
-2. Open **Risk review** and inspect payment `TXN089954`. A new device, a different city and an early morning payment increased its score. Its simulated label is non-fraud.
-3. Open **Forecast** and compare the model with the historical mean. Lower error wins.
-
-| Capability | Public demo | Local application |
-|---|---|---|
-| Payment overview | Browser calculations on embedded synthetic data | FastAPI reads PostgreSQL |
-| Analytics, forecasts and explanations | Saved results | Saved reports generated by Python |
-| Copilot | Four example questions | Supported SQL queries, report retrieval and optional Groq summaries |
-| Access | No account required | Viewer and analyst accounts |
-
-## What the data shows
+## Synthetic payments benchmark
 
 | Measurement | Result |
 |---|---:|
@@ -74,30 +69,11 @@ The project uses **synthetic Indian payment data** from December 2025 through No
 
 The pipeline removes 500 duplicate rows and excludes 300 missing amounts and 200 negative amounts. Failed payments still count as attempts. Only successful payments contribute to volume and average payment size.
 
-## Architecture
+<details><summary>See the synthetic payments replay</summary>
 
-```mermaid
-flowchart TD
-  A["Seeded CSV generator"] --> B["Validate and deduplicate"]
-  B --> C["Clean transactions in paise"]
-  C --> D[("PostgreSQL")]
-  C --> E["Fraud ranking, segmentation and forecasting"]
-  D --> F["SQL analytics"]
-  E --> G["Saved reports"]
-  F --> G
-  G --> H["Excel and PDF exports"]
-  G --> I["Report retrieval"]
-  I --> J["Optional Groq summary"]
-  I --> K["FastAPI"]
-  J --> K
-  D --> K
-  G --> K
-  L[("SQLite accounts")] --> K
-  K --> M["Local analyst dashboard"]
-  N["Embedded synthetic snapshot"] --> O["GitHub Pages demo"]
-```
+![Payment replay](media/live1440.png)
 
-The loader stages both CSVs in a single transaction, checks stored rows against the input and rolls back on conflicts. A repeat load of the same snapshot inserts zero additional rows. The pipeline also checks monthly SQL totals. Date filters use inclusive India Standard Time boundaries.
+</details>
 
 ## Model evaluation
 
@@ -105,13 +81,12 @@ The loader stages both CSVs in a single transaction, checks stored rows against 
 
 **Customer segmentation.** K-means groups customers using recency, frequency and monetary value. S2 represented 2,893 customers and 76.47% of successful volume, compared with 2,107 customers and 23.53% for S1. These are exploratory clusters.
 
-**Forecasting.** Four validation windows selected calendar ridge for a 31-day horizon. On two later windows its weighted absolute percentage error was 14.16%, compared with 13.57% for the historical mean. I would retain the historical mean as the benchmark to beat before adopting a more complex model.
+**Forecasting.** Four validation windows selected calendar ridge for a 31-day horizon. On two later windows its weighted absolute percentage error was 14.16%, compared with 13.57% for the historical mean. The simpler historical mean had lower test error. This 31-day experiment is separate from Studio’s seven-day forecast for uploaded files.
 
-## Engineering and tests
+## Verification and limits
 
-- Python, pandas, NumPy, SQLAlchemy, psycopg, PostgreSQL, scikit-learn, FastAPI, JavaScript and Docker Compose.
-- The 15 integration tests cover access controls, payment totals, filtering, snapshots, model outputs, local Copilot and exports.
-- On one Windows run, median JSON snapshot access over 20 reads fell from 13.4522 ms to 0.0206 ms with a warm cache. The benchmark excludes database queries, HTTP and rendering.
-- The public demo has no live model calls. It stays fixed until its embedded data is updated. Local reports also need regeneration after upstream changes.
+The [import](tests/test_import43.py), [Studio](tests/test_studio.py) and [campus](tests/test_campus.py) tests cover date inference, file formats, account isolation, exports and the investigation above. See [setup](SETUP.md) for test commands and the separate PostgreSQL integration suite.
+
+This is a local portfolio project. Keep the server on localhost and use synthetic or non-sensitive data. Local databases lack application-level encryption. The risk model ranks synthetic examples for review and cannot establish fraud.
 
 Built by [Shashwat Sahni](https://github.com/Shashwat162004).
