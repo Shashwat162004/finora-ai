@@ -1,0 +1,52 @@
+name: finora19
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: finora_ai
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin
+    secrets: [admin]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "finora_ai"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+  seed:
+    build: &build
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["python", "container.py", "seed"]
+    depends_on:
+      db:
+        condition: service_healthy
+    secrets: [admin, appconfig]
+    volumes:
+      - ./data:/app/data:ro
+  web:
+    build: *build
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8019:8000"
+    volumes:
+      - ./reports:/app/reports:ro
+      - accounts:/home/finora/.finora
+    secrets:
+      - source: appconfig
+        target: /app/.env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+volumes:
+  pgdata:
+  accounts:
+secrets:
+  admin:
+    file: ${FINORA_KEYS:?Run python finora_docker.py first}/admin
+  appconfig:
+    file: ${FINORA_KEYS:?Run python finora_docker.py first}/appconfig
